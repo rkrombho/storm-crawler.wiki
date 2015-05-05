@@ -17,7 +17,7 @@ A sample configuration file can be found [here](https://github.com/rkrombho/stor
 
 ## Configuration options
 The following tables describes all available configuration options and their default values.
-If one of the keys is not present in your YAML configurat, the default value will be taken.
+If one of the keys is not present in your YAML file, the default value will be taken.
 
 ### FetcherBolt
 
