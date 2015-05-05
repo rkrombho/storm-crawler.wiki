@@ -32,3 +32,8 @@ If one of the keys is not present in your YAML file, the default value will be t
 | fetcher.threads.number | `10`          | The number of threads that fetch pages from all queues concurrently. This threads does the actual work of downloading the page. Increase this to get more throughput at a cost of higher network, CPU and memory utilisation |
 | urlfilters.config.file| `urlfilters.json`| JSON file that declares URLFilters. This file has to be present inside the classpath. The default file can be found [here](https://github.com/rkrombho/storm-crawler/blob/master/core/src/main/resources/urlfilters.json). This File will be taken if nothing is specified by the user. See also [URLFilters](https://github.com/DigitalPebble/storm-crawler/wiki/URLFilters) |
 | redirections.allowed   | `true`        | If URL redirects are allowed or not. If set to true, the crawler will emit the targeted URL in the [StatusStream](https://github.com/DigitalPebble/storm-crawler/wiki/statusStream) with the status DISCOVERED |
+
+### IndexerBolt
+| key                    | default value | description                            |
+|------------------------|---------------|----------------------------------------|
+| stormcrawler.indexer.class | -         | A sub-class of `AbstractIndexerBolt`. Examples: [StdOut](https://github.com/DigitalPebble/storm-crawler/blob/master/core/src/main/java/com/digitalpebble/storm/crawler/indexing/StdOutIndexer.java), [ElasticSearch](https://github.com/DigitalPebble/storm-crawler/blob/master/external/src/main/java/com/digitalpebble/storm/crawler/elasticsearch/bolt/IndexerBolt.java). This class is meant to persist the outcome of your crawling process. It receives touples enriched with Metadata (with all information gathered by previous Bolts)|
