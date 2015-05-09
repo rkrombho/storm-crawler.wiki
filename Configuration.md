@@ -13,11 +13,16 @@ While deploying on a production Storm cluster this would look something like thi
 storm jar path/to/allmycode.jar org.me.MyCrawlTopology -conf my-crawler-conf.yaml
 ```
 Passing this parameter is **mandatory**.
-A sample configuration file can be found [here](https://github.com/rkrombho/storm-crawler/blob/master/core/crawler-conf.yaml).
+A sample configuration file can be found [here](https://github.com/DigitalPebble/storm-crawler/blob/master/core/crawler-conf.yaml).
 
 ## Configuration options
 The following tables describes all available configuration options and their default values.
 If one of the keys is not present in your YAML file, the default value will be taken.
+
+### Common options
+| key                    | default value | description                            |
+|------------------------|---------------|----------------------------------------|
+| urlfilters.config.file | `urlfilters.json`| A JSON configuration file that defines URL filtering strategy. [Here is the default implementation](https://github.com/DigitalPebble/storm-crawler/blob/master/core/src/main/resources/urlfilters.json). Please also refer to [URLFilters](https://github.com/DigitalPebble/storm-crawler/wiki/URLFilters)
 
 ### FetcherBolt
 
@@ -30,10 +35,16 @@ If one of the keys is not present in your YAML file, the default value will be t
 | fetcher.server.delay   | `1`           | Defines delay between crawls in the same queue of no [Craw-delay](http://en.wikipedia.org/wiki/Robots_exclusion_standard#Crawl-delay_directive) us defines for this URL in the pages robots.txt. **Note:** For multi-threaded queues neither this value nor the one from the robots.txt will be honored. See `fetcher.server.min.delay`.|
 | fetcher.server.min.delay| `0`          | _???_ Defines the delay between crawls in the same queue if a queue has > 1 thread. The Crawl-delay  declared in the robots.txt is ignored in this case and this value is taken. |
 | fetcher.threads.number | `10`          | The number of threads that fetch pages from all queues concurrently. This threads does the actual work of downloading the page. Increase this to get more throughput at a cost of higher network, CPU and memory utilisation |
-| urlfilters.config.file| `urlfilters.json`| JSON file that declares URLFilters. This file has to be present inside the classpath. The default file can be found [here](https://github.com/rkrombho/storm-crawler/blob/master/core/src/main/resources/urlfilters.json). This File will be taken if nothing is specified by the user. See also [URLFilters](https://github.com/DigitalPebble/storm-crawler/wiki/URLFilters) |
 | redirections.allowed   | `true`        | If URL redirects are allowed or not. If set to true, the crawler will emit the targeted URL in the [StatusStream](https://github.com/DigitalPebble/storm-crawler/wiki/statusStream) with the status DISCOVERED |
 
 ### IndexerBolt
 | key                    | default value | description                            |
 |------------------------|---------------|----------------------------------------|
 | stormcrawler.indexer.class | -         | A sub-class of `AbstractIndexerBolt`. Examples: [StdOut](https://github.com/DigitalPebble/storm-crawler/blob/master/core/src/main/java/com/digitalpebble/storm/crawler/indexing/StdOutIndexer.java), [ElasticSearch](https://github.com/DigitalPebble/storm-crawler/blob/master/external/src/main/java/com/digitalpebble/storm/crawler/elasticsearch/bolt/IndexerBolt.java). This class is meant to persist the outcome of your crawling process. It receives touples enriched with Metadata (with all information gathered by previous Bolts)|
+
+### JSoupParserBolt
+| key                    | default value | description                            |
+|------------------------|---------------|----------------------------------------|
+| parsefilters.config.file| `parsefilters.json` | The JSON configuration file that defines your ParseFilters. [Here](https://github.com/DigitalPebble/storm-crawler/blob/master/core/src/main/resources/parsefilters.json) is the default one |
+| parser.emitOutlinks    | `true`        |  Whether or not to emit outgoing links found in the parsed HTML document to the [StatusStrean](https://github.com/DigitalPebble/storm-crawler/wiki/statusStream) as DISCOVERED. Your [URL Filters](https://github.com/DigitalPebble/storm-crawler/wiki/URLFilters) are applied to outgoing links before they are emitted. This option being `true` is crucial if you are building a resurcive crawler. |
+| track.anchors          | `true`        | Whether or not to add the anchor text (can be > 1) of (filtered) outgoing links with the key `anchors` to the Metadata of a tuple. 
