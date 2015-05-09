@@ -25,12 +25,23 @@ If one of the keys is not present in your YAML file, the default value will be t
 | urlfilters.config.file | `urlfilters.json`| A JSON configuration file that defines URL filtering strategy. [Here is the default implementation](https://github.com/DigitalPebble/storm-crawler/blob/master/core/src/main/resources/urlfilters.json). Please also refer to [URLFilters](https://github.com/DigitalPebble/storm-crawler/wiki/URLFilters)|
 | parsefilters.config.file| `parsefilters.json` | The JSON configuration file that defines your ParseFilters. [Here](https://github.com/DigitalPebble/storm-crawler/blob/master/core/src/main/resources/parsefilters.json) is the default one. This influences the behavior of JSoupParserBolt and SiteMapParserBolt |
 
-### Partitioning and fetching
+### Fetching and partitioning
 
 | key                    | default value | description                            |
 |------------------------|---------------|----------------------------------------|
-| http.agent.name        | -             | The value specified in the `User-Agent` request header for requests issued by the crawler |
+| http.agent.name        | -             | A name to be part of the `User-Agent` request header for requests issued by the crawler |
+| http.agent.version     | -             | A version to be part of the `User-Agent` request header for requests issued by the crawler |
+| http.agent.description | -             | A description to be part of the `User-Agent` request header for requests issued by the crawler |
+| http.agent.url         | -             | A URL to be part of the `User-Agent` request header for requests issued by the crawler (e.g. your Companies Homepage) |
+| http.agent.email       | -             | An Email address o be part of the `User-Agent` request header for requests issued by the crawler |
+| http.store.responsetime| `true`        | *not yet implemented* - whether or not to store the response time time in the Metadata |
+| http.skip.robots       | `false`       | Generally ignore all robots.txt rules (not recommended) |
+| http.proxy.host        | -             | A SOCKS HTTP proxy server to be used for all requests made by the crawler |
+| http.proxy.port        | -             | The port of your SOCKS proxy server |
+| http.timeout           | `10000`       | A connection timeout specified in miliseconds. Tuples that run into this timeout will be emitted with the status ERROR in the [StatusStream](https://github.com/DigitalPebble/storm-crawler/wiki/statusStream) |
 | http.robots.agents     | `''`          | Comma seperated additional user-agent strings to be used for the interpretation of the robots.txt. If left empty (default) than the robots.txt is interpreted with the value of `http.agent.name`|
+| http.content.limit     | `65536`       | *not yet implemented* - The maximum number of bytes for returned HTTP response bodies|
+| 
 | partition.url.mode     | `byHost`      | Possible values are: `byHost`, `byDomain`, `byIP`. Defines how URLs are partitioned and by that routed to the FetcherBolt. For example `byIP` would lead to all tuples with a URL that is served by the same IP address to be always (for the lifetime of your topology) fetched by the same Storm task. This partitioning is important because it makes things like e.g. caching a robots.txt file for a specific domain very efficient. The value you specify here is being used to make use of Storms Field Grouping.|
 | fetcher.queue.mode     | `byHost`      | Possible values are: `byHost`, `byDomain`, `byIP`. This parameter influences how FetchQueues are grouped. This mode is applied to the URL that is emitted by your Spout and URLs are grouped accordingly. This influences the overall thread count and things like crawl delays (see below)|
 | fetcher.max.crawl.delay| `30`          | The maximum number in seconds that will be accepted by [Crawl-delay](http://en.wikipedia.org/wiki/Robots_exclusion_standard#Crawl-delay_directive) directives in robots.txt files. If a page's robots.txt has a higher value than this, the tuple is emitted to the [StatusStream ](https://github.com/DigitalPebble/storm-crawler/wiki/statusStream) as an ERROR  |
