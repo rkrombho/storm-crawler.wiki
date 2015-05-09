@@ -83,3 +83,9 @@ _This reffers to persisting the status of a URL (e.g. ERROR, DISCOVERED etc.) al
 |------------------------|---------------|----------------------------------------|
 | parser.emitOutlinks    | `true`        |  Whether or not to emit outgoing links found in the parsed HTML document to the [StatusStrean](https://github.com/DigitalPebble/storm-crawler/wiki/statusStream) as DISCOVERED. Your [URL Filters](https://github.com/DigitalPebble/storm-crawler/wiki/URLFilters) are applied to outgoing links before they are emitted. This option being `true` is crucial if you are building a resurcive crawler. |
 | track.anchors          | `true`        | Whether or not to add the anchor text (can be > 1) of (filtered) outgoing links with the key `anchors` to the Metadata of a tuple. 
+
+### Metadata
+| key                    | default value | description                            |
+|------------------------|---------------|----------------------------------------|
+| metadata.track.path    | `true`        | Whether or not to track the URL path  of outgoing links (all URLs that the crawler crawled to find this link) in the Metadata. The Metadata fieldname for this is `url.path` |
+| metadata.track.depth   | `true`        | Whether or not to track the depth of a crawled URL. This is a simple counter that is being tracked in the Metadata and is incremented by `1` for a new DISCOVERED outgoing link. This can be useful to let your Spout decide/sort which URLs to emit based on their depth. |
