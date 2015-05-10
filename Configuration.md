@@ -22,8 +22,8 @@ If one of the keys is not present in your YAML file, the default value will be t
 ### General options
 | key                    | default value | description                            |
 |------------------------|---------------|----------------------------------------|
-| urlfilters.config.file | `urlfilters.json`| A JSON configuration file that defines URL filtering strategy. [Here is the default implementation](https://github.com/DigitalPebble/storm-crawler/blob/master/core/src/main/resources/urlfilters.json). Please also refer to [URLFilters](https://github.com/DigitalPebble/storm-crawler/wiki/URLFilters)|
-| parsefilters.config.file| `parsefilters.json` | The JSON configuration file that defines your ParseFilters. [Here](https://github.com/DigitalPebble/storm-crawler/blob/master/core/src/main/resources/parsefilters.json) is the default one. This influences the behavior of JSoupParserBolt and SiteMapParserBolt |
+| urlfilters.config.file | `urlfilters.json`| A JSON configuration file that defines URL filtering strategy. [Here is the default implementation](https://github.com/DigitalPebble/storm-crawler/blob/master/core/src/main/resources/urlfilters.json). Please also refer to [URLFilters](https://github.com/DigitalPebble/storm-crawler/wiki/URLFilters). **Note:** if you want to specify your own file you should give it a different name than `urlfilters.json`. For more information see [here](https://github.com/DigitalPebble/storm-crawler/issues/61)|
+| parsefilters.config.file| `parsefilters.json` | The JSON configuration file that defines your ParseFilters. [Here](https://github.com/DigitalPebble/storm-crawler/blob/master/core/src/main/resources/parsefilters.json) is the default one. This influences the behavior of JSoupParserBolt and SiteMapParserBolt. **Note:** if you want to specify your own file you should give it a different name than `parsefilters.json`. For more information see [here](https://github.com/DigitalPebble/storm-crawler/issues/61) |
 
 ### Fetching and partitioning
 
